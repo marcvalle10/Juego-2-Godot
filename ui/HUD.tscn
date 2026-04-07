@@ -1,0 +1,82 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://ui/hud.gd" id="1_h"]
+
+[node name="HUD" type="CanvasLayer"]
+script = ExtResource("1_h")
+
+[node name="Control" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PlayerBar" type="ProgressBar" parent="Control"]
+custom_minimum_size = Vector2(320, 28)
+offset_left = 24.0
+offset_top = 24.0
+offset_right = 344.0
+offset_bottom = 52.0
+show_percentage = false
+value = 100.0
+
+[node name="Label" type="Label" parent="Control/PlayerBar"]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 2.0
+offset_right = 220.0
+offset_bottom = 22.0
+text = "Jugador: 100 / 100"
+
+[node name="EnemyBar" type="ProgressBar" parent="Control"]
+custom_minimum_size = Vector2(320, 28)
+offset_left = 936.0
+offset_top = 24.0
+offset_right = 1256.0
+offset_bottom = 52.0
+show_percentage = false
+value = 100.0
+
+[node name="Label" type="Label" parent="Control/EnemyBar"]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 2.0
+offset_right = 220.0
+offset_bottom = 22.0
+text = "Enemigo: 100 / 100"
+
+[node name="PopupPanel" type="Panel" parent="Control"]
+visible = false
+offset_left = 380.0
+offset_top = 190.0
+offset_right = 900.0
+offset_bottom = 420.0
+
+[node name="TitleLabel" type="Label" parent="Control/PopupPanel"]
+offset_left = 40.0
+offset_top = 46.0
+offset_right = 480.0
+offset_bottom = 110.0
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 34
+text = "VICTORIA"
+
+[node name="SubtitleLabel" type="Label" parent="Control/PopupPanel"]
+offset_left = 50.0
+offset_top = 110.0
+offset_right = 470.0
+offset_bottom = 148.0
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 18
+text = "Combate terminado"
+
+[node name="HintLabel" type="Label" parent="Control/PopupPanel"]
+offset_left = 50.0
+offset_top = 164.0
+offset_right = 470.0
+offset_bottom = 204.0
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 18
+text = "Presiona Enter para reiniciar"

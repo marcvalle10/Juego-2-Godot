@@ -1,0 +1,29 @@
+[gd_scene load_steps=7 format=3 uid="uid://vynnv6ylrthw"]
+
+[ext_resource type="Script" uid="uid://bjc5bb1jf1xqq" path="res://scenes/main.gd" id="1_m"]
+[ext_resource type="Script" uid="uid://cx0vxkek2hdww" path="res://environment/background.gd" id="2_b"]
+[ext_resource type="PackedScene" path="res://player/Player.tscn" id="3_p"]
+[ext_resource type="PackedScene" path="res://enemy/Enemy.tscn" id="4_e"]
+[ext_resource type="PackedScene" path="res://ui/HUD.tscn" id="5_h"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ground"]
+size = Vector2(1400, 80)
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1_m")
+
+[node name="Background" type="Node2D" parent="."]
+z_index = -10
+script = ExtResource("2_b")
+
+[node name="Ground" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground"]
+position = Vector2(640, 680)
+shape = SubResource("RectangleShape2D_ground")
+
+[node name="Player" parent="." instance=ExtResource("3_p")]
+
+[node name="Enemy" parent="." instance=ExtResource("4_e")]
+
+[node name="HUD" parent="." instance=ExtResource("5_h")]

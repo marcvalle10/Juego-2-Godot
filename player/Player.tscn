@@ -1,0 +1,54 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://player/player.gd" id="1_p"]
+[ext_resource type="Script" path="res://shared/state_machine.gd" id="2_sm"]
+[ext_resource type="Script" path="res://player/state_machine/idle_state.gd" id="3_i"]
+[ext_resource type="Script" path="res://player/state_machine/move_state.gd" id="4_m"]
+[ext_resource type="Script" path="res://player/state_machine/attack_state.gd" id="5_a"]
+[ext_resource type="Script" path="res://player/state_machine/hit_state.gd" id="6_h"]
+[ext_resource type="Script" path="res://player/state_machine/dead_state.gd" id="7_d"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
+size = Vector2(28, 56)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_attack"]
+size = Vector2(42, 42)
+
+[node name="Player" type="CharacterBody2D" groups=["player"]]
+position = Vector2(360, 596)
+script = ExtResource("1_p")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -28)
+shape = SubResource("RectangleShape2D_body")
+
+[node name="Hurtbox" type="Area2D" parent="."]
+position = Vector2(0, -28)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+shape = SubResource("RectangleShape2D_body")
+
+[node name="AttackArea" type="Area2D" parent="."]
+position = Vector2(42, -28)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AttackArea"]
+shape = SubResource("RectangleShape2D_attack")
+
+[node name="StateMachine" type="Node" parent="."]
+script = ExtResource("2_sm")
+initial_state = "Idle"
+
+[node name="Idle" type="Node" parent="StateMachine"]
+script = ExtResource("3_i")
+
+[node name="Move" type="Node" parent="StateMachine"]
+script = ExtResource("4_m")
+
+[node name="Attack" type="Node" parent="StateMachine"]
+script = ExtResource("5_a")
+
+[node name="Hit" type="Node" parent="StateMachine"]
+script = ExtResource("6_h")
+
+[node name="Dead" type="Node" parent="StateMachine"]
+script = ExtResource("7_d")

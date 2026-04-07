@@ -1,0 +1,45 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://enemy/enemy.gd" id="1_e"]
+[ext_resource type="Script" path="res://shared/state_machine.gd" id="2_sm"]
+[ext_resource type="Script" path="res://enemy/state_machine/chase_state.gd" id="3_c"]
+[ext_resource type="Script" path="res://enemy/state_machine/attack_state.gd" id="4_a"]
+[ext_resource type="Script" path="res://enemy/state_machine/cooldown_state.gd" id="5_cd"]
+[ext_resource type="Script" path="res://enemy/state_machine/hit_state.gd" id="6_h"]
+[ext_resource type="Script" path="res://enemy/state_machine/dead_state.gd" id="7_d"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
+size = Vector2(30, 56)
+
+[node name="Enemy" type="CharacterBody2D"]
+position = Vector2(900, 596)
+script = ExtResource("1_e")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -28)
+shape = SubResource("RectangleShape2D_body")
+
+[node name="Hurtbox" type="Area2D" parent="."]
+position = Vector2(0, -28)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+shape = SubResource("RectangleShape2D_body")
+
+[node name="StateMachine" type="Node" parent="."]
+script = ExtResource("2_sm")
+initial_state = "Chase"
+
+[node name="Chase" type="Node" parent="StateMachine"]
+script = ExtResource("3_c")
+
+[node name="Attack" type="Node" parent="StateMachine"]
+script = ExtResource("4_a")
+
+[node name="Cooldown" type="Node" parent="StateMachine"]
+script = ExtResource("5_cd")
+
+[node name="Hit" type="Node" parent="StateMachine"]
+script = ExtResource("6_h")
+
+[node name="Dead" type="Node" parent="StateMachine"]
+script = ExtResource("7_d")
