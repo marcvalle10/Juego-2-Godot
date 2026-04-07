@@ -2,15 +2,18 @@
 
 Proyecto para Godot 4.x con máquina de estados finitos para jugador y enemigo.
 
-## Cambios visuales
-- sprites tipo red hood inspirados en la hoja de referencia del usuario
-- fondo oscuro estilo fantasy / grim
-- HUD de vida y mensaje de victoria/derrota
+# Integrantes del equipo:
+- Anduaga Nieblas Sebastian
+- Atondo Ojeda  Dario Alejandro
+- Montaño Gastelum Jose Antonio
+- Salcido Gutiérrez Daniel Antonio
+- Vallejo Leyva Marcos
 
 ## Controles
 - A / Flecha izquierda: mover izquierda
 - D / Flecha derecha: mover derecha
 - R: atacar
+- Space: Saltar
 - Enter: reiniciar cuando aparezca victoria o derrota
 
 ## Escena principal
