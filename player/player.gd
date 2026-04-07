@@ -4,23 +4,16 @@ signal health_changed(current: int, maximum: int)
 signal died
 
 const SHEET: Texture2D = preload("res://assets/sprites/hooded_sheet.png")
-
-const FRAME_IDLE_A: Rect2 = Rect2(18, 22, 43, 76)
-const FRAME_IDLE_B: Rect2 = Rect2(105, 25, 42, 73)
-
-const FRAME_MOVE_A: Rect2 = Rect2(18, 368, 43, 75)
-const FRAME_MOVE_B: Rect2 = Rect2(102, 373, 48, 67)
-
-# Ataques corregidos para que se parezcan al asset que adjuntaste
-const FRAME_ATTACK_FAST: Rect2 = Rect2(188, 706, 56, 80)
-const FRAME_ATTACK_STRONG: Rect2 = Rect2(274, 704, 82, 86)
-const FRAME_ATTACK_SPECIAL: Rect2 = Rect2(356, 704, 82, 88)
-
-const FRAME_HIT: Rect2 = Rect2(107, 718, 43, 70)
-const FRAME_DEAD: Rect2 = Rect2(523, 672, 77, 30)
-
-# Salto corregido: usa frame más coherente con el cuerpo en aire
-const FRAME_JUMP: Rect2 = Rect2(102, 544, 44, 72)
+const FRAME_IDLE_A := Rect2(18, 22, 43, 76)
+const FRAME_IDLE_B := Rect2(105, 25, 42, 73)
+const FRAME_MOVE_A := Rect2(18, 368, 43, 75)
+const FRAME_MOVE_B := Rect2(102, 373, 48, 67)
+const FRAME_ATTACK_FAST := Rect2(275, 446, 47, 75)
+const FRAME_ATTACK_STRONG := Rect2(191, 448, 42, 76)
+const FRAME_ATTACK_SPECIAL := Rect2(361, 701, 75, 87)
+const FRAME_HIT := Rect2(107, 718, 43, 70)
+const FRAME_DEAD := Rect2(523, 672, 77, 30)
+const FRAME_JUMP := Rect2(102, 544, 44, 72)
 
 @export var speed: float = 240.0
 @export var gravity: float = 1600.0
@@ -77,13 +70,13 @@ func _draw() -> void:
 		"dead":
 			dest = Rect2(-52, -40, 104, 48)
 		"jump":
-			dest = Rect2(-34, -82, 68, 104)
+			dest = Rect2(-34, -84, 68, 106)
 		"attack_fast":
-			dest = Rect2(-42, -92, 84, 116)
+			dest = Rect2(-36, -90, 72, 112)
 		"attack_strong":
-			dest = Rect2(-50, -96, 100, 120)
+			dest = Rect2(-36, -92, 72, 114)
 		"attack_special":
-			dest = Rect2(-50, -98, 100, 122)
+			dest = Rect2(-52, -104, 104, 120)
 
 	if facing < 0:
 		draw_set_transform(Vector2.ZERO, 0.0, Vector2(-1, 1))
@@ -99,7 +92,6 @@ func _draw() -> void:
 
 func _get_current_frame_region() -> Rect2:
 	var tick: int = Time.get_ticks_msec()
-
 	match visual_state:
 		"idle":
 			return FRAME_IDLE_A if int(tick / 350) % 2 == 0 else FRAME_IDLE_B
@@ -183,14 +175,7 @@ func deal_damage_to_enemies() -> void:
 			target.take_damage(attack_damage, Vector2(knockback_strength * facing, -40))
 
 func prepare_random_attack_visual() -> void:
-	var attack_id: int = randi_range(1, 3)
-	match attack_id:
-		1:
-			current_attack_visual = "attack_fast"
-		2:
-			current_attack_visual = "attack_strong"
-		3:
-			current_attack_visual = "attack_special"
+	current_attack_visual = "attack_special"
 	set_visual_state(current_attack_visual)
 
 func on_hit_state_started() -> void:
@@ -204,8 +189,7 @@ func on_attack_state_started() -> void:
 
 func on_idle_state_started() -> void:
 	control_locked = false
-	if is_on_floor():
-		set_visual_state("idle")
+	set_visual_state("idle")
 
 func on_move_state_started() -> void:
 	control_locked = false
@@ -225,13 +209,13 @@ func _ensure_input_actions() -> void:
 	_register_action("move_left", [KEY_A, KEY_LEFT])
 	_register_action("move_right", [KEY_D, KEY_RIGHT])
 	_register_action("attack", [KEY_R])
-	_register_action("jump", [KEY_SPACE, KEY_W, KEY_UP])
+	_register_action("jump", [KEY_SPACE])
 
 func _register_action(action_name: String, keys: Array) -> void:
 	if not InputMap.has_action(action_name):
 		InputMap.add_action(action_name)
 
-	var existing: Array = InputMap.action_get_events(action_name)
+	var existing: Array[InputEvent] = InputMap.action_get_events(action_name)
 	for keycode in keys:
 		var found: bool = false
 		for event in existing:
